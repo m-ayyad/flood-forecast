@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coastal flood forecast: Barnegat Bay and New York Harbor</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css?v=69ef9f19">
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>Coastal flood forecast</h1>
+    <div class="sub">Barnegat Bay and New York Harbor / Raritan Bay &middot; TRITON 40 m, mapped on 5 m ground &middot; <span class="tag">experimental research product</span></div>
+  </div>
+  <div class="cycle" id="cycle">Loading the latest forecast&hellip;</div>
+</header>
+<main>
+  <div id="map"></div>
+  <aside id="panel">
+    <section>
+      <h2>Forecast scenario</h2>
+      <div class="seg" id="runpick" role="radiogroup" aria-label="Forecast scenario"></div>
+      <p class="hint" id="runhint"></p>
+      <label class="chk"><input type="checkbox" id="showgauges" checked> Show forecast gauges</label>
+      <div class="unitrow">Depth in <div class="seg small" id="unitpick" role="radiogroup" aria-label="Depth units">
+        <button data-unit="ft" role="radio">feet</button><button data-unit="m" role="radio">metres</button></div></div>
+      <label class="opacity">Map opacity <input type="range" id="opacity" min="0.2" max="1" step="0.05" value="0.85"></label>
+    </section>
+    <section>
+      <h2>What the map shows</h2>
+      <div class="seg" id="modepick" role="radiogroup" aria-label="What the map shows">
+        <button data-mode="max" role="radio">Highest flood (whole forecast)</button>
+        <button data-mode="time" role="radio">At a chosen time</button>
+      </div>
+      <p class="hint" id="modehint"></p>
+      <div id="timebox" style="display:none">
+        <div class="timerow"><button id="play" aria-label="Play or pause">▶</button>
+          <input type="range" id="timeslider" min="0" max="0" step="1" value="0" aria-label="Forecast hour"></div>
+        <div class="timelabel" id="timelabel"></div>
+      </div>
+    </section>
+    <section id="legend">
+      <h2 id="legend-title">Highest flood depth on land during the forecast</h2>
+      <div id="legend-items"></div>
+      <p class="note" id="resnote"></p>
+    </section>
+    <section id="series">
+      <h2 id="series-title">Water depth at a point</h2>
+      <p class="hint" id="series-hint">Click on land or the shoreline to see how deep the water gets there through the forecast.</p>
+      <div class="chartbox"><canvas id="chart"></canvas></div>
+      <p class="note" id="series-note"></p>
+      <a class="backmap" href="#map">&uarr; Back to the map</a>
+    </section>
+    <section>
+      <h2>Flooded land</h2>
+      <div id="summary"></div>
+    </section>
+    <section class="about">
+      <h2>About</h2>
+      <p>Flood depths come from the TRITON 2D flood model (40 m grid), forced at the open water by a water-level forecast at tide
+      gauges in and around the bays. Each forecast gives three scenarios: the 5th, 50th and 95th percentile of the water level. The black dashed lines mark the two
+      model areas; there is no flood information outside them. Colours show water depth on land. Only ground above 0 m NAVD88 (roughly mean sea level) is coloured: water, creeks and tidal
+      flats at or below that height are left out, so the tide rising and falling over them is not shown as flooding. (A few
+      low spots behind dikes or bulkheads that lie below 0 m are left out too.)</p>
+      <p>The model computes the water level on 40 m squares. When you zoom in, the map lays that water level on 5 m ground
+      heights from lidar (NOAA CUDEM), so higher spots inside a square show dry and low spots next to the water show wet.
+      Water must be able to reach a spot through ground lower than the water; gaps narrower than about 15 m (culverts, drains,
+      ditches) are let through, wide embankments and dunes are not. Zoomed out, the map shows the 40 m squares. Clicking a
+      point always uses the 5 m ground.</p>
+      <p>Depths are water above the ground, in feet or metres (choose under "Forecast scenario"); times in US Eastern time (and UTC). This is a research product under evaluation,
+      not an official forecast. For warnings, follow the National Weather Service.</p>
+    </section>
+  </aside>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="app.js?v=69ef9f19"></script>
+<!-- visit counter: GoatCounter (no cookies, no personal data); stats at https://mayyad.goatcounter.com -->
+<script data-goatcounter="https://mayyad.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
